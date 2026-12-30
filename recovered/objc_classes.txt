@@ -1,0 +1,237 @@
+
+===== @interface SimpleRiderManager : ?  (class_t 0xb2828, instanceSize=17) =====
+  ivar _cachedRiderInfo : @"NSDictionary"  (offset=731056, size=8)
+  ivar _hasRiderInfo : B  (offset=731060, size=1)
+  -- class methods --
+    + sharedManager   imp=0x4000  types=@16@0:8
+  -- instance methods --
+    - init   imp=0x406c  types=@16@0:8
+    - refreshRiderInfo   imp=0x40f0  types=v16@0:8
+    - getRiderInfo   imp=0x4240  types=@16@0:8
+    - getRiderId   imp=0x4270  types=@16@0:8
+    - hasRiderInfo   imp=0x4338  types=B16@0:8
+    - safeString:   imp=0x4374  types=@24@0:8@16
+    - .cxx_destruct   imp=0x4438  types=v16@0:8
+
+===== @interface TargetCircle : ?  (class_t 0xb28a0, instanceSize=32) =====
+  ivar _radius : d  (offset=731064, size=8)
+  ivar _center : {CLLocationCoordinate2D="latitude"d"longitude"d}  (offset=731068, size=16)
+  @property (T{CLLocationCoordinate2D=dd},N,V_center) center;
+  @property (Td,N,V_radius) radius;
+  -- class methods --
+  -- instance methods --
+    - center   imp=0x4444  types={CLLocationCoordinate2D=dd}16@0:8
+    - setCenter:   imp=0x444c  types=v32@0:8{CLLocationCoordinate2D=dd}16
+    - radius   imp=0x4454  types=d16@0:8
+    - setRadius:   imp=0x445c  types=v24@0:8d16
+
+===== @interface DDLicenseManager : ?  (class_t 0xb28c8, instanceSize=72) =====
+  ivar _lock : @"NSLock"  (offset=731072, size=8)
+  ivar _session : @"NSURLSession"  (offset=731076, size=8)
+  ivar _valid : B  (offset=731080, size=1)
+  ivar _expireDate : @"NSDate"  (offset=731084, size=8)
+  ivar _deviceId : @"NSString"  (offset=731088, size=8)
+  ivar _pendingRiderId : @"NSString"  (offset=731092, size=8)
+  ivar _isShowingWindow : B  (offset=731096, size=1)
+  ivar _userDismissed : B  (offset=731100, size=1)
+  ivar _pendingActivationError : @"NSString"  (offset=731104, size=8)
+  @property (TB,R,N) isLicenseValid;
+  @property (T@"NSString",R,N) deviceId;
+  @property (TB,R,N) isShowingWindow;
+  @property (TB,R,N) userDismissed;
+  @property (T@"NSDate",R,N) licenseExpireDate;
+  @property (TQ,R) hash;
+  @property (T#,R) superclass;
+  @property (T@"NSString",R,C) description;
+  @property (T@"NSString",?,R,C) debugDescription;
+  -- class methods --
+    + sharedManager   imp=0x4a0c  types=@16@0:8
+    + unbindFromConfig   imp=0xfb08  types=v16@0:8
+  -- instance methods --
+    - init   imp=0x4aa0  types=@16@0:8
+    - URLSession:didReceiveChallenge:completionHandler:   imp=0x4bb0  types=v40@0:8@16@24@?32
+    - generateDeviceId   imp=0x4bc4  types=@16@0:8
+    - getBoundRiderId   imp=0x4d84  types=@16@0:8
+    - clearBoundRiderId   imp=0x4de4  types=v16@0:8
+    - deviceModel   imp=0x4e50  types=@16@0:8
+    - saveCrashLog:message:   imp=0x4ed4  types=v32@0:8@16@24
+    - forceCrash   imp=0x519c  types=v16@0:8
+    - deviceId   imp=0x51cc  types=@16@0:8
+    - isLicenseValid   imp=0x5204  types=B16@0:8
+    - isShowingWindow   imp=0x52b0  types=B16@0:8
+    - userDismissed   imp=0x52b8  types=B16@0:8
+    - licenseExpireDate   imp=0x52c0  types=@16@0:8
+    - loadFromCache   imp=0x5310  types=@16@0:8
+    - saveToCache:   imp=0x5424  types=v24@0:8@16
+    - saveLicenseKeyToKeychain:   imp=0x5524  types=v24@0:8@16
+    - loadLicenseKeyFromKeychain   imp=0x58f0  types=@16@0:8
+    - deleteLicenseKeyFromKeychain   imp=0x5b14  types=v16@0:8
+    - getCurrentInjectedLibraries   imp=0x5cb0  types=@16@0:8
+    - activateLicense:riderId:selectedMode:completion:   imp=0x5efc  types=v48@0:8@16@24q32@?40
+    - closeLicenseWindow   imp=0xa17c  types=v16@0:8
+    - unbindLicense:   imp=0xa21c  types=v24@0:8@?16
+    - showLicenseWindowWithRiderId:   imp=0xc9bc  types=v24@0:8@16
+    - activateButtonTapped:   imp=0xda64  types=v24@0:8@16
+    - hideLicenseWindow   imp=0xe24c  types=v16@0:8
+    - unbindButtonTapped:   imp=0xe290  types=v24@0:8@16
+    - checkSavedLicense   imp=0xe7f4  types=v16@0:8
+    - autoActivateFromKeychain   imp=0xe908  types=v16@0:8
+    - clearLicenseStateForReactivation   imp=0xf94c  types=v16@0:8
+    - .cxx_destruct   imp=0xfe08  types=v16@0:8
+
+===== @interface SecurityGuard : ?  (class_t 0xb2940, instanceSize=24) =====
+  ivar _isCrashed : B  (offset=731108, size=1)
+  ivar _hasReported : B  (offset=731112, size=1)
+  ivar _securityTimer : @"NSTimer"  (offset=731116, size=8)
+  -- class methods --
+    + sharedGuard   imp=0xfe68  types=@16@0:8
+  -- instance methods --
+    - startMonitoring   imp=0xfee8  types=v16@0:8
+    - isFridaDetected   imp=0xfeec  types=B16@0:8
+    - isDebugged   imp=0x102a4  types=B16@0:8
+    - hasFridaEnvironment   imp=0x10344  types=B16@0:8
+    - performSecurityCheck   imp=0x103ec  types=v16@0:8
+    - startPeriodicCheck   imp=0x104e0  types=v16@0:8
+    - periodicCheck   imp=0x10584  types=v16@0:8
+    - getInjectedLibraries   imp=0x10614  types=@16@0:8
+    - isSuspiciousLibrary:   imp=0x10874  types=B24@0:8@16
+    - performOneTimeSecurityCheck   imp=0x10ad0  types=v16@0:8
+    - reportSecurityEventOnce:libraryName:   imp=0x10cf4  types=v32@0:8@16@24
+    - disableAndCrash   imp=0x114ec  types=v16@0:8
+    - forceCrash   imp=0x115d8  types=v16@0:8
+    - deviceModel   imp=0x11608  types=@16@0:8
+    - .cxx_destruct   imp=0x1168c  types=v16@0:8
+
+===== @interface SilentVerifier : ?  (class_t 0xb29b8, instanceSize=8) =====
+  -- class methods --
+    + start   imp=0x11698  types=v16@0:8
+    + performSilentVerify   imp=0x11788  types=v16@0:8
+  -- instance methods --
+
+===== @interface RiderIdDetector : ?  (class_t 0xb29e0, instanceSize=32) =====
+  ivar _cachedRiderId : @"NSString"  (offset=731120, size=8)
+  ivar _scanTimer : @"NSTimer"  (offset=731124, size=8)
+  ivar _onRiderIdDetected : @?  (offset=731128, size=8)
+  @property (T@?,C,N,V_onRiderIdDetected) onRiderIdDetected;
+  -- class methods --
+    + sharedDetector   imp=0x12f8c  types=@16@0:8
+  -- instance methods --
+    - getCurrentRiderId   imp=0x12ff8  types=@16@0:8
+    - startMonitoring   imp=0x13070  types=v16@0:8
+    - scanForRiderId   imp=0x13214  types=v16@0:8
+    - onRiderIdDetected   imp=0x13378  types=@?16@0:8
+    - setOnRiderIdDetected:   imp=0x13380  types=v24@0:8@?16
+    - .cxx_destruct   imp=0x13388  types=v16@0:8
+
+===== @interface FloatWindowHelper : ?  (class_t 0xb2a58, instanceSize=8) =====
+  -- class methods --
+    + onRefreshButton:   imp=0x133c4  types=v24@0:8@16
+    + onMasterButton:   imp=0x1370c  types=v24@0:8@16
+    + openConfig   imp=0x14350  types=v16@0:8
+    + closeFloat   imp=0x14364  types=v16@0:8
+    + handlePan:   imp=0x14374  types=v24@0:8@16
+  -- instance methods --
+
+===== @interface ConfigHandler : ?  (class_t 0xb28f0, instanceSize=8) =====
+  @property (TQ,R) hash;
+  @property (T#,R) superclass;
+  @property (T@"NSString",R,C) description;
+  @property (T@"NSString",?,R,C) debugDescription;
+  -- class methods --
+    + sharedInstance   imp=0x14548  types=@16@0:8
+    + openHelp   imp=0x145b4  types=v16@0:8
+    + closeHelp   imp=0x14d9c  types=v16@0:8
+    + onNoBookedSwitchChanged:   imp=0x14de4  types=v24@0:8@16
+    + onNoFastSwitchChanged:   imp=0x151dc  types=v24@0:8@16
+    + onNoDispatchSwitchChanged:   imp=0x1560c  types=v24@0:8@16
+    + onHelpGrabSwitchChanged:   imp=0x15aa0  types=v24@0:8@16
+    + onNewDevFloatTapped:   imp=0x15e68  types=v24@0:8@16
+    + onNewDeviceSwitchChanged:   imp=0x16bac  types=v24@0:8@16
+    + onSoundSwitchChanged:   imp=0x16c20  types=v24@0:8@16
+    + onGrabLimitFieldChanged:   imp=0x17114  types=v24@0:8@16
+    + onSpeedSliderChanged:   imp=0x171ec  types=v24@0:8@16
+    + saveConfig:   imp=0x176f0  types=v24@0:8@16
+    + closeConfig   imp=0x1ced0  types=v16@0:8
+    + onAlphaSliderChanged:   imp=0x1cf00  types=v24@0:8@16
+    + openCircleMap   imp=0x1d028  types=v16@0:8
+    + openFetchCircleMap   imp=0x1d504  types=v16@0:8
+    + showSchemeList:   imp=0x1d9cc  types=v24@0:8@16
+    + dismissSchemeList   imp=0x1dc50  types=v16@0:8
+    + saveAsNewScheme:   imp=0x1ee44  types=v24@0:8@16
+    + dismissNamePopup   imp=0x1f530  types=v16@0:8
+    + doSaveNewScheme:   imp=0x1f580  types=v24@0:8@16
+    + collectConfigFromUI   imp=0x209dc  types=@16@0:8
+    + showHint:   imp=0x23ce0  types=v24@0:8@16
+  -- instance methods --
+    - tableView:numberOfRowsInSection:   imp=0x1dca0  types=q32@0:8@16q24
+    - tableView:cellForRowAtIndexPath:   imp=0x1dcac  types=@32@0:8@16@24
+    - tableView:didSelectRowAtIndexPath:   imp=0x1e2f8  types=v32@0:8@16@24
+    - switchToScheme:   imp=0x1e308  types=v24@0:8@16
+    - deleteSchemeFromList:   imp=0x1ebcc  types=v24@0:8@16
+
+===== @interface CircleCenterPin : ?  (class_t 0xb2af8, instanceSize=32) =====
+  ivar _index : q  (offset=731132, size=8)
+  ivar _coordinate : {CLLocationCoordinate2D="latitude"d"longitude"d}  (offset=731136, size=16)
+  @property (T{CLLocationCoordinate2D=dd},N,V_coordinate) coordinate;
+  @property (Tq,N,V_index) index;
+  @property (T@"NSString",?,R,C,N) title;
+  @property (T@"NSString",?,R,C,N) subtitle;
+  @property (TQ,R) hash;
+  @property (T#,R) superclass;
+  @property (T@"NSString",R,C) description;
+  @property (T@"NSString",?,R,C) debugDescription;
+  -- class methods --
+  -- instance methods --
+    - coordinate   imp=0x23f64  types={CLLocationCoordinate2D=dd}16@0:8
+    - setCoordinate:   imp=0x23f6c  types=v32@0:8{CLLocationCoordinate2D=dd}16
+    - index   imp=0x23f74  types=q16@0:8
+    - setIndex:   imp=0x23f7c  types=v24@0:8q16
+
+===== @interface CircleMapVC : ?  (class_t 0xb2a80, instanceSize=72) =====
+  ivar _mapCircles : @"NSMutableArray"  (offset=731144, size=8)
+  ivar _tempCircles : @"NSMutableArray"  (offset=731140, size=8)
+  ivar _annotations : @"NSMutableArray"  (offset=731148, size=8)
+  ivar _plusButtons : @"NSMutableArray"  (offset=731152, size=8)
+  ivar _minusButtons : @"NSMutableArray"  (offset=731156, size=8)
+  ivar _deleteButtons : @"NSMutableArray"  (offset=731160, size=8)
+  ivar _mapView : @"MKMapView"  (offset=731164, size=8)
+  ivar _circleType : q  (offset=731168, size=8)
+  @property (Tq,N,V_circleType) circleType;
+  @property (TQ,R) hash;
+  @property (T#,R) superclass;
+  @property (T@"NSString",R,C) description;
+  @property (T@"NSString",?,R,C) debugDescription;
+  -- class methods --
+  -- instance methods --
+    - viewDidLoad   imp=0x23f84  types=v16@0:8
+    - viewWillDisappear:   imp=0x24430  types=v20@0:8B16
+    - onTap:   imp=0x244b0  types=v24@0:8@16
+    - addButtonsAtIndex:   imp=0x246d8  types=v24@0:8q16
+    - onPlus:   imp=0x24aec  types=v24@0:8@16
+    - onMinus:   imp=0x24bac  types=v24@0:8@16
+    - onDeleteCircle:   imp=0x24cc0  types=v24@0:8@16
+    - refreshCircleAtIndex:   imp=0x24f8c  types=v24@0:8q16
+    - updateButtonFrames   imp=0x250fc  types=v16@0:8
+    - mapView:regionDidChangeAnimated:   imp=0x252fc  types=v28@0:8@16B24
+    - mapView:viewForAnnotation:   imp=0x25300  types=@32@0:8@16@24
+    - mapView:rendererForOverlay:   imp=0x25414  types=@32@0:8@16@24
+    - onClear   imp=0x25548  types=v16@0:8
+    - onSave   imp=0x2581c  types=v16@0:8
+    - loadExistingCircles   imp=0x26118  types=v16@0:8
+    - showHint:   imp=0x26638  types=v24@0:8@16
+    - circleType   imp=0x26a2c  types=q16@0:8
+    - setCircleType:   imp=0x26a3c  types=v24@0:8q16
+    - .cxx_destruct   imp=0x26a4c  types=v16@0:8
+
+===== @interface TapHandler : ?  (class_t 0xb2b70, instanceSize=8) =====
+  -- class methods --
+    + showFloatWindow   imp=0x26af0  types=v16@0:8
+    + handleThreeFingerLongPress:   imp=0x26c30  types=v24@0:8@16
+    + handleAcceptToolLabelTap   imp=0x26c88  types=v16@0:8
+    + handleWorkToolLabelTap   imp=0x26ca0  types=v16@0:8
+  -- instance methods --
+
+===== @interface HDDylibLoader : ?  (class_t 0xb2bc0, instanceSize=8) =====
+  -- class methods --
+    + load   imp=0x2b1b8  types=v16@0:8
+  -- instance methods --
