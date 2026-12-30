@@ -1,0 +1,38 @@
+name: Build alivcffmpeg tweak (Theos)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          brew install ldid dpkg || true
+
+      - name: Install Theos
+        run: |
+          export THEOS="$RUNNER_TEMP/theos"
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
+          mkdir -p "$THEOS/sdks"
+          git clone --depth 1 https://github.com/theos/sdks.git "$RUNNER_TEMP/theos-sdks" || true
+          if [ -d "$RUNNER_TEMP/theos-sdks" ]; then cp -R "$RUNNER_TEMP/theos-sdks"/iPhoneOS*.sdk "$THEOS/sdks/" 2>/dev/null || true; fi
+          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
+
+      - name: Build tweak
+        working-directory: rebuild
+        run: |
+          make clean
+          make package FINALPACKAGE=1
+
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: alivcffmpeg-more-deb
+          path: |
+            rebuild/packages/*.deb
+            rebuild/.theos/obj/**/alivcffmpeg.dylib
