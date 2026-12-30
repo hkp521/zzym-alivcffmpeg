@@ -1,0 +1,1844 @@
+
+######## CircleMapVC.s ########
+
+; ===== FUNCTION 0x23f84 size=0x3a4 -[CircleMapVC viewDidLoad] =====
+   CALL ->_objc_msgSendSuper2
+   CALL ->objc_msgSend$circleType
+   CALL ->objc_msgSend$setTitle:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$bounds
+   CALL ->objc_msgSend$initWithFrame:
+   IMM  0002414c: mov       w2, #0x12
+   CALL ->objc_msgSend$setAutoresizingMask:
+   CALL ->objc_msgSend$setDelegate:
+   CALL ->objc_msgSend$setShowsUserLocation:
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$addSubview:
+   IMM  00024194: mov       w1, #0x6500
+   IMM  00024198: movk      w1, #0x1dcd, lsl #16
+   CALL ->objc_msgSend$initWithTarget:action:
+   CALL ->objc_msgSend$addGestureRecognizer:
+   CALL ->objc_msgSend$initWithTitle:style:target:action:
+   CALL ->objc_msgSend$navigationItem
+   CALL ->objc_msgSend$setLeftBarButtonItem:
+   CALL ->objc_msgSend$initWithTitle:style:target:action:
+   CALL ->objc_msgSend$navigationItem
+   CALL ->objc_msgSend$setRightBarButtonItem:
+   CALL ->objc_msgSend$loadExistingCircles
+
+; ===== FUNCTION 0x24430 size=0x58 -[CircleMapVC viewWillDisappear:] =====
+   CALL ->_objc_msgSendSuper2
+   IMM  0002445c: mov       w1, #0xca00
+   IMM  00024460: movk      w1, #0x3b9a, lsl #16
+
+; ===== FUNCTION 0x244b0 size=0x228 -[CircleMapVC onTap:] =====
+   CALL ->objc_msgSend$count
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->objc_msgSend$showHint:
+   CALL ->objc_msgSend$locationInView:
+   CALL ->objc_msgSend$convertPoint:toCoordinateFromView:
+   CALL ->objc_msgSend$circleType
+   IMM  0002455c: mov       x8, #0x4069000000000000
+   CALL ->[_OBJC_CLASS_$_MKCircle circleWithCenterCoordinate:radius:]
+   CALL ->objc_msgSend$addOverlay:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$setCenter:
+   IMM  000245b0: mov       x8, #0x4069000000000000
+   CALL ->objc_msgSend$setRadius:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$setCoordinate:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$setIndex:
+   CALL ->objc_msgSend$addAnnotation:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$index
+   CALL ->objc_msgSend$addButtonsAtIndex:
+
+; ===== FUNCTION 0x246d8 size=0x414 -[CircleMapVC addButtonsAtIndex:] =====
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   STR  @" +"
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor systemGreenColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   IMM  00024764: mov       x8, #0x4044000000000000
+   IMM  0002476c: mov       x8, #0x4042000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$setTag:
+   IMM  000247c4: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$addObject:
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   STR  @" -"
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor systemRedColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   IMM  00024874: mov       x8, #0x4044000000000000
+   IMM  0002487c: mov       x8, #0x4042000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$setTag:
+   IMM  000248d4: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$addObject:
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor darkGrayColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   IMM  00024984: mov       x8, #0x4044000000000000
+   IMM  0002498c: mov       x8, #0x4042000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$setTag:
+   IMM  000249e4: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$updateButtonFrames
+
+; ===== FUNCTION 0x24aec size=0xc0 -[CircleMapVC onPlus:] =====
+   CALL ->objc_msgSend$tag
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$radius
+   IMM  00024b4c: mov       x8, #0x4049000000000000
+   CALL ->objc_msgSend$setRadius:
+   CALL ->objc_msgSend$refreshCircleAtIndex:
+
+; ===== FUNCTION 0x24bac size=0x114 -[CircleMapVC onMinus:] =====
+   CALL ->objc_msgSend$tag
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$circleType
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$radius
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   IMM  00024c4c: mov       x8, #0x4059000000000000
+   CALL ->objc_msgSend$setRadius:
+   CALL ->objc_msgSend$refreshCircleAtIndex:
+
+; ===== FUNCTION 0x24cc0 size=0x2cc -[CircleMapVC onDeleteCircle:] =====
+   CALL ->objc_msgSend$tag
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$removeOverlay:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$removeAnnotation:
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$removeFromSuperview
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$removeFromSuperview
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$removeFromSuperview
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setIndex:
+   CALL ->objc_msgSend$updateButtonFrames
+   CALL ->objc_msgSend$showHint:
+
+; ===== FUNCTION 0x24f8c size=0x170 -[CircleMapVC refreshCircleAtIndex:] =====
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$removeOverlay:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$center
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_MKCircle circleWithCenterCoordinate:radius:]
+   CALL ->objc_msgSend$setObject:atIndexedSubscript:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$addOverlay:
+
+; ===== FUNCTION 0x250fc size=0x200 -[CircleMapVC updateButtonFrames] =====
+   CALL ->objc_msgSend$count
+   IMM  00025150: mov       x8, #0x800000000000
+   IMM  00025160: mov       x8, #0x800000000000
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$coordinate
+   CALL ->objc_msgSend$view
+   CALL ->objc_msgSend$convertCoordinate:toPointToView:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$count
+
+; ===== FUNCTION 0x252fc size=0x4 -[CircleMapVC mapView:regionDidChangeAnimated:] =====
+   CALL ->objc_msgSend$updateButtonFrames
+
+; ===== FUNCTION 0x25300 size=0x114 -[CircleMapVC mapView:viewForAnnotation:] =====
+   CALL ->objc_msgSend$isKindOfClass:
+   STR  @" pin"
+   CALL ->objc_msgSend$dequeueReusableAnnotationViewWithIdentifier:
+   STR  @" pin"
+   CALL ->objc_msgSend$initWithAnnotation:reuseIdentifier:
+   CALL ->[_OBJC_CLASS_$_UIColor redColor]
+   CALL ->objc_msgSend$setPinTintColor:
+
+; ===== FUNCTION 0x25414 size=0x134 -[CircleMapVC mapView:rendererForOverlay:] =====
+   CALL ->[_OBJC_CLASS_$_MKCircle class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$initWithCircle:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   IMM  0002546c: mov       x8, #0x3333333333333333
+   CALL ->objc_msgSend$colorWithAlphaComponent:
+   CALL ->objc_msgSend$setFillColor:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   CALL ->objc_msgSend$setStrokeColor:
+   CALL ->objc_msgSend$setLineWidth:
+
+; ===== FUNCTION 0x25548 size=0x2d4 -[CircleMapVC onClear] =====
+   CALL ->objc_msgSend$removeOverlays:
+   CALL ->objc_msgSend$removeAnnotations:
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   IMM  000255f4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  0002564c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   IMM  0002568c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  000256e4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   IMM  00025724: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  0002577c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+
+; ===== FUNCTION 0x2581c size=0x82c -[CircleMapVC onSave] =====
+   CALL ->objc_msgSend$circleType
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   IMM  000258a4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   STR  @" radius"
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   IMM  00025a30: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   IMM  00025adc: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   STR  @" radius"
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   IMM  00025c68: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$dismissViewControllerAnimated:completion:
+
+; ===== FUNCTION 0x26118 size=0x520 -[CircleMapVC loadExistingCircles] =====
+   CALL ->objc_msgSend$removeOverlays:
+   CALL ->objc_msgSend$removeAnnotations:
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   IMM  000261d0: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  00026228: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   IMM  00026268: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  000262c0: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   IMM  00026300: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  00026358: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$circleType
+   IMM  000263cc: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$center
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_MKCircle circleWithCenterCoordinate:radius:]
+   CALL ->objc_msgSend$addOverlay:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$center
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$radius
+   CALL ->objc_msgSend$setRadius:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$center
+   CALL ->objc_msgSend$setCoordinate:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$setIndex:
+   CALL ->objc_msgSend$addAnnotation:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$index
+   CALL ->objc_msgSend$addButtonsAtIndex:
+   IMM  00026518: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$updateButtonFrames
+
+; ===== FUNCTION 0x26638 size=0x31c -[CircleMapVC showHint:] =====
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   CALL ->objc_msgSend$colorWithAlphaComponent:
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->[_OBJC_CLASS_$_UIFont systemFontOfSize:]
+   CALL ->objc_msgSend$setFont:
+   CALL ->objc_msgSend$setTextAlignment:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$setClipsToBounds:
+   CALL ->objc_msgSend$font
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$sizeWithAttributes:
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$bounds
+   CALL ->objc_msgSend$bounds
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$addSubview:
+   IMM  00026830: mov       w1, #0x9400
+   IMM  00026834: movk      w1, #0x7735, lsl #16
+
+; ===== FUNCTION 0x26a4c size=0xa4 -[CircleMapVC .cxx_destruct] =====
+
+######## ConfigHandler.s ########
+
+; ===== FUNCTION 0x14548 size=0x6c +[ConfigHandler sharedInstance] =====
+
+; ===== FUNCTION 0x145b4 size=0x198 +[ConfigHandler openHelp] =====
+   CALL ->objc_msgSend$collectConfigFromUI
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$addEntriesFromDictionary:
+   CALL ->objc_msgSend$setHidden:
+
+; ===== FUNCTION 0x14d9c size=0x14 +[ConfigHandler closeHelp] =====
+
+; ===== FUNCTION 0x14de4 size=0x208 +[ConfigHandler onNoBookedSwitchChanged:] =====
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$showHint:
+
+; ===== FUNCTION 0x151dc size=0x208 +[ConfigHandler onNoFastSwitchChanged:] =====
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$showHint:
+
+; ===== FUNCTION 0x1560c size=0x264 +[ConfigHandler onNoDispatchSwitchChanged:] =====
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$showHint:
+
+; ===== FUNCTION 0x15aa0 size=0x208 +[ConfigHandler onHelpGrabSwitchChanged:] =====
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$showHint:
+
+; ===== FUNCTION 0x15e68 size=0x1c +[ConfigHandler onNewDevFloatTapped:] =====
+   STR  @" 	c"
+
+; ===== FUNCTION 0x16bac size=0x74 +[ConfigHandler onNewDeviceSwitchChanged:] =====
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$setOn:animated:
+   STR  @" 	c"
+   CALL ->objc_msgSend$showHint:
+
+; ===== FUNCTION 0x16c20 size=0x1b4 +[ConfigHandler onSoundSwitchChanged:] =====
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$isOn
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSData dataWithBytes:length:]
+   CALL ->objc_msgSend$length
+   STR  @" (builtin)"
+   CALL ->objc_msgSend$length
+
+; ===== FUNCTION 0x17114 size=0xd8 +[ConfigHandler onGrabLimitFieldChanged:] =====
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$integerValue
+   IMM  00017150: mov       w2, #0x320
+   CALL ->objc_msgSend$viewWithTag:
+   IMM  00017174: mov       w9, #0x32
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->objc_msgSend$setText:
+
+; ===== FUNCTION 0x171ec size=0x2e4 +[ConfigHandler onSpeedSliderChanged:] =====
+   CALL ->objc_msgSend$value
+   STR  @" slow"
+   STR  @" fast"
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$superview
+   IMM  000172cc: mov       w2, #0x2bd
+   CALL ->objc_msgSend$viewWithTag:
+   STR  @" ba3"
+   CALL ->objc_msgSend$setText:
+   STR  @" fast"
+   CALL ->objc_msgSend$isEqualToString:
+   IMM  00017330: mov       w8, #0x3e9
+   IMM  00017334: mov       w9, #0x259
+   IMM  00017354: mov       x8, #0x400000000000
+   IMM  00017378: mov       x8, #0xcd6500000000
+
+; ===== FUNCTION 0x176f0 size=0x190c +[ConfigHandler saveConfig:] =====
+   CALL ->objc_msgSend$subviews
+   CALL ->objc_msgSend$firstObject
+   CALL ->objc_msgSend$subviews
+   IMM  00017794: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->[_OBJC_CLASS_$_UIScrollView class]
+   CALL ->objc_msgSend$isKindOfClass:
+   IMM  000177fc: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->[_OBJC_CLASS_$_NSArray arrayWithObjects:count:]
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->[_OBJC_CLASS_$_UITextField class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017b8c: mov       w2, #0x1f4
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$value
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithFloat:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017c00: mov       w2, #0x258
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017c78: mov       w2, #0x25a
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017cf0: mov       w2, #0x25b
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017d68: mov       w2, #0x25c
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017de0: mov       w2, #0x2bc
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$value
+   STR  @" slow"
+   STR  @" fast"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   IMM  00017edc: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00017f88: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$count
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   IMM  00017fe4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   STR  @" radius"
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   IMM  0001817c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   IMM  00018388: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   STR  @" radius"
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   IMM  00018518: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->objc_msgSend$respondsToSelector:
+   CALL ->objc_msgSend$floatValue
+   CALL ->objc_msgSend$setAlpha:
+   CALL ->objc_msgSend$setHidden:
+   CALL ->objc_msgSend$isHidden
+   CALL ->objc_msgSend$setHidden:
+
+; ===== FUNCTION 0x1ced0 size=0x30 +[ConfigHandler closeConfig] =====
+   CALL ->objc_msgSend$setHidden:
+
+; ===== FUNCTION 0x1cf00 size=0x128 +[ConfigHandler onAlphaSliderChanged:] =====
+   CALL ->objc_msgSend$value
+   CALL ->objc_msgSend$setAlpha:
+   CALL ->objc_msgSend$superview
+   IMM  0001cf54: mov       w2, #0x1f5
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$value
+   IMM  0001cf74: mov       w8, #0x42c80000
+   STR  @" %.0f%%"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->objc_msgSend$setText:
+
+; ===== FUNCTION 0x1d028 size=0x42c +[ConfigHandler openCircleMap] =====
+   CALL ->objc_msgSend$collectConfigFromUI
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$addEntriesFromDictionary:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->objc_msgSend$respondsToSelector:
+   CALL ->objc_msgSend$floatValue
+   CALL ->objc_msgSend$showHint:
+   CALL ->objc_msgSend$isHidden
+   CALL ->objc_msgSend$setHidden:
+   CALL ->objc_msgSend$setHidden:
+   CALL ->objc_msgSend$setCircleType:
+   CALL ->objc_msgSend$initWithRootViewController:
+   CALL ->objc_msgSend$setModalPresentationStyle:
+   CALL ->objc_msgSend$rootViewController
+   CALL ->objc_msgSend$presentViewController:animated:completion:
+
+; ===== FUNCTION 0x1d504 size=0x42c +[ConfigHandler openFetchCircleMap] =====
+   CALL ->objc_msgSend$collectConfigFromUI
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$addEntriesFromDictionary:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->objc_msgSend$respondsToSelector:
+   CALL ->objc_msgSend$floatValue
+   CALL ->objc_msgSend$showHint:
+   CALL ->objc_msgSend$isHidden
+   CALL ->objc_msgSend$setHidden:
+   CALL ->objc_msgSend$setHidden:
+   CALL ->objc_msgSend$setCircleType:
+   CALL ->objc_msgSend$initWithRootViewController:
+   CALL ->objc_msgSend$setModalPresentationStyle:
+   CALL ->objc_msgSend$rootViewController
+   CALL ->objc_msgSend$presentViewController:animated:completion:
+
+; ===== FUNCTION 0x1d9cc size=0x284 +[ConfigHandler showSchemeList:] =====
+   CALL ->objc_msgSend$bounds
+   CALL ->objc_msgSend$initWithFrame:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   IMM  0001da2c: mov       x8, #0x3333333333333333
+   CALL ->objc_msgSend$colorWithAlphaComponent:
+   CALL ->objc_msgSend$setBackgroundColor:
+   IMM  0001da68: mov       w2, #0x3e7
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$bounds
+   IMM  0001daa0: mov       x8, #0x4059000000000000
+   IMM  0001daa8: mov       x8, #0xc00000000000
+   CALL ->objc_msgSend$initWithFrame:style:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$setDataSource:
+   CALL ->objc_msgSend$setDelegate:
+   IMM  0001db5c: mov       w2, #0x3e6
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$initWithTarget:action:
+   CALL ->objc_msgSend$addGestureRecognizer:
+   CALL ->objc_msgSend$reloadData
+
+; ===== FUNCTION 0x1dc50 size=0x50 +[ConfigHandler dismissSchemeList] =====
+   IMM  0001dc64: mov       w2, #0x3e7
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$removeFromSuperview
+
+; ===== FUNCTION 0x1dca0 size=0xc -[ConfigHandler tableView:numberOfRowsInSection:] =====
+   CALL ->objc_msgSend$count
+
+; ===== FUNCTION 0x1dcac size=0x64c -[ConfigHandler tableView:cellForRowAtIndexPath:] =====
+   STR  @" SchemeCell"
+   CALL ->objc_msgSend$dequeueReusableCellWithIdentifier:
+   STR  @" SchemeCell"
+   CALL ->objc_msgSend$initWithStyle:reuseIdentifier:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   CALL ->objc_msgSend$textLabel
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$row
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$row
+   STR  @" name"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" %ld. %@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->objc_msgSend$textLabel
+   CALL ->objc_msgSend$setText:
+   CALL ->objc_msgSend$row
+   CALL ->objc_msgSend$setAccessoryType:
+   CALL ->objc_msgSend$contentView
+   CALL ->objc_msgSend$subviews
+   IMM  0001deb4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->[_OBJC_CLASS_$_UIButton class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$removeFromSuperview
+   IMM  0001df2c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$row
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   CALL ->objc_msgSend$bounds
+   IMM  0001df98: mov       x8, #0x4049000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor systemRedColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->[_OBJC_CLASS_$_UIFont systemFontOfSize:]
+   CALL ->objc_msgSend$titleLabel
+   CALL ->objc_msgSend$setFont:
+   CALL ->objc_msgSend$row
+   CALL ->objc_msgSend$setTag:
+   IMM  0001e050: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$contentView
+   CALL ->objc_msgSend$addSubview:
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   CALL ->objc_msgSend$bounds
+   IMM  0001e0ac: mov       x8, #0x4049000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->[_OBJC_CLASS_$_UIFont boldSystemFontOfSize:]
+   CALL ->objc_msgSend$titleLabel
+   CALL ->objc_msgSend$setFont:
+   CALL ->objc_msgSend$row
+   CALL ->objc_msgSend$setTag:
+   IMM  0001e164: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$contentView
+   CALL ->objc_msgSend$addSubview:
+
+; ===== FUNCTION 0x1e2f8 size=0x10 -[ConfigHandler tableView:didSelectRowAtIndexPath:] =====
+   CALL ->objc_msgSend$deselectRowAtIndexPath:animated:
+
+; ===== FUNCTION 0x1e308 size=0x3e8 -[ConfigHandler switchToScheme:] =====
+   CALL ->objc_msgSend$tag
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" mid"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->objc_msgSend$respondsToSelector:
+   CALL ->objc_msgSend$floatValue
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$setSelected:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->objc_msgSend$setSelected:
+   CALL ->[_OBJC_CLASS_$_UIColor systemGreenColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->objc_msgSend$removeFromSuperview
+
+; ===== FUNCTION 0x1ebcc size=0x278 -[ConfigHandler deleteSchemeFromList:] =====
+   CALL ->objc_msgSend$tag
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$removeObjectAtIndex:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" mid"
+   CALL ->objc_msgSend$removeFromSuperview
+
+; ===== FUNCTION 0x1ee44 size=0x6ec +[ConfigHandler saveAsNewScheme:] =====
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$showHint:
+   CALL ->objc_msgSend$bounds
+   CALL ->objc_msgSend$initWithFrame:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   CALL ->objc_msgSend$colorWithAlphaComponent:
+   CALL ->objc_msgSend$setBackgroundColor:
+   IMM  0001ef28: mov       w2, #0x378
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$bounds
+   CALL ->objc_msgSend$bounds
+   IMM  0001ef7c: mov       x8, #0x4064000000000000
+   CALL ->objc_msgSend$initWithFrame:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$initWithFrame:
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->[_OBJC_CLASS_$_UIFont boldSystemFontOfSize:]
+   CALL ->objc_msgSend$setFont:
+   CALL ->objc_msgSend$setTextAlignment:
+   CALL ->objc_msgSend$addSubview:
+   IMM  0001f094: mov       x8, #0x800000000000
+   IMM  0001f0a0: mov       x8, #0x4042000000000000
+   CALL ->objc_msgSend$initWithFrame:
+   IMM  0001f0b4: mov       x8, #0x6666666666666666
+   CALL ->[_OBJC_CLASS_$_UIColor colorWithWhite:alpha:]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->[_OBJC_CLASS_$_UIFont systemFontOfSize:]
+   CALL ->objc_msgSend$setFont:
+   CALL ->objc_msgSend$setPlaceholder:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   IMM  0001f16c: mov       w2, #0x379
+   CALL ->objc_msgSend$setTag:
+   CALL ->objc_msgSend$addSubview:
+   CALL ->objc_msgSend$becomeFirstResponder
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   IMM  0001f19c: mov       x8, #0x800000000000
+   IMM  0001f1b4: mov       x8, #0x400000000000
+   IMM  0001f1c0: mov       x8, #0x4042000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor systemGrayColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   IMM  0001f26c: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$addSubview:
+   CALL ->[_OBJC_CLASS_$_UIButton buttonWithType:]
+   IMM  0001f2a0: mov       x8, #0x400000000000
+   IMM  0001f2ac: mov       x8, #0x4042000000000000
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->[_OBJC_CLASS_$_UIColor systemGreenColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTitleColor:forState:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   IMM  0001f350: mov       w4, #0x40
+   CALL ->objc_msgSend$addTarget:action:forControlEvents:
+   CALL ->objc_msgSend$addSubview:
+   IMM  0001f374: mov       w3, #0x301
+   CALL ->objc_msgSend$initWithTarget:action:
+   CALL ->objc_msgSend$addGestureRecognizer:
+   CALL ->objc_msgSend$setUserInteractionEnabled:
+
+; ===== FUNCTION 0x1f530 size=0x50 +[ConfigHandler dismissNamePopup] =====
+   IMM  0001f544: mov       w2, #0x378
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$removeFromSuperview
+
+; ===== FUNCTION 0x1f580 size=0x145c +[ConfigHandler doSaveNewScheme:] =====
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$collectConfigFromUI
+   CALL ->objc_msgSend$count
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$addEntriesFromDictionary:
+   CALL ->objc_msgSend$count
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   IMM  0001f754: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   STR  @" radius"
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   IMM  0001f8e4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   IMM  0001fa90: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   STR  @" radius"
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$center
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->objc_msgSend$radius
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithDouble:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   IMM  0001fc20: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" mid"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" name"
+   STR  @" config"
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" mid"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$floatValue
+   CALL ->objc_msgSend$setAlpha:
+   CALL ->objc_msgSend$dismissNamePopup
+   CALL ->objc_msgSend$removeFromSuperview
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+
+; ===== FUNCTION 0x209dc size=0xd64 +[ConfigHandler collectConfigFromUI] =====
+   CALL ->objc_msgSend$subviews
+   CALL ->objc_msgSend$firstObject
+   CALL ->objc_msgSend$subviews
+   IMM  00020a70: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->[_OBJC_CLASS_$_UIScrollView class]
+   CALL ->objc_msgSend$isKindOfClass:
+   IMM  00020ad8: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->[_OBJC_CLASS_$_NSArray arrayWithObjects:count:]
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   IMM  00020d98: mov       w26, #0x64
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->[_OBJC_CLASS_$_UITextField class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->[_OBJC_CLASS_$_UITextView class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00020e94: mov       w2, #0x1f4
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$value
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithFloat:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00020ef4: mov       w2, #0x258
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00020f58: mov       w2, #0x25a
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00020fbc: mov       w2, #0x25b
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00021020: mov       w2, #0x25c
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00021084: mov       w2, #0x25d
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$isOn
+   CALL ->[_OBJC_CLASS_$_NSNumber numberWithBool:]
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00021104: mov       w2, #0x2bc
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$value
+   STR  @" slow"
+   STR  @" fast"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectAtIndexedSubscript:
+   STR  @" config"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   IMM  000211e4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00021298: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+
+; ===== FUNCTION 0x23ce0 size=0x27c +[ConfigHandler showHint:] =====
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor blackColor]
+   CALL ->objc_msgSend$colorWithAlphaComponent:
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->[_OBJC_CLASS_$_UIColor whiteColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->[_OBJC_CLASS_$_UIFont systemFontOfSize:]
+   CALL ->objc_msgSend$setFont:
+   CALL ->objc_msgSend$setTextAlignment:
+   CALL ->objc_msgSend$layer
+   CALL ->objc_msgSend$setCornerRadius:
+   CALL ->objc_msgSend$setClipsToBounds:
+   CALL ->objc_msgSend$sizeToFit
+   CALL ->objc_msgSend$frame
+   CALL ->objc_msgSend$setFrame:
+   CALL ->objc_msgSend$bounds
+   IMM  00023e48: mov       x8, #0x4059000000000000
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$addSubview:
+   IMM  00023e68: mov       w1, #0x9400
+   IMM  00023e6c: movk      w1, #0x7735, lsl #16
+
+######## DDLicenseManager.s ########
+
+; ===== FUNCTION 0x4a0c size=0x94 +[DDLicenseManager sharedManager] =====
+
+; ===== FUNCTION 0x4aa0 size=0x110 -[DDLicenseManager init] =====
+   CALL ->_objc_msgSendSuper2
+   CALL ->[_OBJC_CLASS_$_NSLock new]
+   CALL ->[_OBJC_CLASS_$_NSURLSessionConfiguration defaultSessionConfiguration]
+   CALL ->objc_msgSend$setTimeoutIntervalForRequest:
+   CALL ->objc_msgSend$setTimeoutIntervalForResource:
+   CALL ->[_OBJC_CLASS_$_NSURLSession sessionWithConfiguration:delegate:delegateQueue:]
+   CALL ->objc_msgSend$generateDeviceId
+
+; ===== FUNCTION 0x4bb0 size=0x14 -[DDLicenseManager URLSession:didReceiveChallenge:completionHandler:] =====
+
+; ===== FUNCTION 0x4bc4 size=0x1c0 -[DDLicenseManager generateDeviceId] =====
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" ELEGrabDeviceId"
+   CALL ->objc_msgSend$objectForKey:
+   CALL ->[_OBJC_CLASS_$_UIDevice currentDevice]
+   CALL ->objc_msgSend$name
+   CALL ->[_OBJC_CLASS_$_NSUUID UUID]
+   CALL ->objc_msgSend$UUIDString
+   CALL ->objc_msgSend$substringToIndex:
+   STR  @" iOS-%@-%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" ELEGrabDeviceId"
+   CALL ->objc_msgSend$setObject:forKey:
+
+; ===== FUNCTION 0x4d84 size=0x60 -[DDLicenseManager getBoundRiderId] =====
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" kBoundRiderId"
+   CALL ->objc_msgSend$objectForKey:
+
+; ===== FUNCTION 0x4de4 size=0x6c -[DDLicenseManager clearBoundRiderId] =====
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" kBoundRiderId"
+   CALL ->objc_msgSend$removeObjectForKey:
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   CALL ->objc_msgSend$synchronize
+
+; ===== FUNCTION 0x4e50 size=0x84 -[DDLicenseManager deviceModel] =====
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+
+; ===== FUNCTION 0x4ed4 size=0x2c8 -[DDLicenseManager saveCrashLog:message:] =====
+   STR  @" timestamp"
+   CALL ->[_OBJC_CLASS_$_NSDate date]
+   STR  @" reason"
+   STR  @" message"
+   STR  @" licenseKey"
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" CrashLogs"
+   CALL ->objc_msgSend$arrayForKey:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   IMM  00005044: mov       x8, #0xcdd5
+   CALL ->objc_msgSend$removeObjectsInRange:
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" CrashLogs"
+   CALL ->objc_msgSend$setObject:forKey:
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   CALL ->objc_msgSend$synchronize
+
+; ===== FUNCTION 0x519c size=0x68 -[DDLicenseManager forceCrash] =====
+   STR  @" ForceCrashException"
+   STR  @" License disabled"
+   CALL ->[_OBJC_CLASS_$_NSException exceptionWithName:reason:userInfo:]
+   CALL ->objc_msgSend$generateDeviceId
+
+; ===== FUNCTION 0x5204 size=0xac -[DDLicenseManager isLicenseValid] =====
+   CALL ->objc_msgSend$lock
+   CALL ->[_OBJC_CLASS_$_NSDate class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->[_OBJC_CLASS_$_NSDate date]
+   CALL ->objc_msgSend$compare:
+   CALL ->objc_msgSend$unlock
+
+; ===== FUNCTION 0x52b0 size=0x10 -[DDLicenseManager isShowingWindow] =====
+
+; ===== FUNCTION 0x52c0 size=0x50 -[DDLicenseManager licenseExpireDate] =====
+   CALL ->objc_msgSend$lock
+   CALL ->objc_msgSend$unlock
+
+; ===== FUNCTION 0x5310 size=0x114 -[DDLicenseManager loadFromCache] =====
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->[_OBJC_CLASS_$_NSString stringWithContentsOfFile:encoding:error:]
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$loadLicenseKeyFromKeychain
+
+; ===== FUNCTION 0x5424 size=0x100 -[DDLicenseManager saveToCache:] =====
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->objc_msgSend$writeToFile:atomically:encoding:error:
+   CALL ->objc_msgSend$saveLicenseKeyToKeychain:
+
+; ===== FUNCTION 0x5524 size=0x2a0 -[DDLicenseManager saveLicenseKeyToKeychain:] =====
+   CALL ->[_OBJC_CLASS_$_NSString class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$length
+   STR  @" com.xg.ntm.license"
+   IMM  000055c8: mov       w8, #0x218f
+   IMM  000055cc: movk      w8, #0x4b43, lsl #16
+   IMM  000055dc: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->objc_msgSend$dataUsingEncoding:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" [NTM] keychain save failed: %d"
+
+; ===== FUNCTION 0x58f0 size=0x224 -[DDLicenseManager loadLicenseKeyFromKeychain] =====
+   STR  @" com.xg.ntm.license"
+   IMM  00005968: mov       w8, #0x218f
+   IMM  0000596c: movk      w8, #0x4b43, lsl #16
+   IMM  0000597c: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$initWithData:encoding:
+
+; ===== FUNCTION 0x5b14 size=0x19c -[DDLicenseManager deleteLicenseKeyFromKeychain] =====
+   STR  @" com.xg.ntm.license"
+   IMM  00005b8c: mov       w8, #0x218f
+   IMM  00005b90: movk      w8, #0x4b43, lsl #16
+   IMM  00005ba0: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+
+; ===== FUNCTION 0x5cb0 size=0x24c -[DDLicenseManager getCurrentInjectedLibraries] =====
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSBundle mainBundle]
+   CALL ->objc_msgSend$executablePath
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$lastPathComponent
+   IMM  00005d9c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$hasPrefix:
+   IMM  00005dfc: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$isEqualToString:
+   CALL ->objc_msgSend$containsObject:
+   CALL ->objc_msgSend$addObject:
+
+; ===== FUNCTION 0x5efc size=0x74c -[DDLicenseManager activateLicense:riderId:selectedMode:completion:] =====
+   CALL ->objc_msgSend$generateDeviceId
+   CALL ->objc_msgSend$deviceModel
+   CALL ->objc_msgSend$getRiderInfo
+   IMM  00006028: mov       w8, #0x218f
+   IMM  0000602c: movk      w8, #0x4b43, lsl #16
+   IMM  0000603c: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  000060d0: mov       w8, #0x218f
+   IMM  000060d4: movk      w8, #0x4b43, lsl #16
+   IMM  000060e4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->[_OBJC_CLASS_$_NSJSONSerialization dataWithJSONObject:options:error:]
+   IMM  000061b8: mov       w8, #0x218f
+   IMM  000061bc: movk      w8, #0x4b43, lsl #16
+   IMM  000061d0: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00006254: mov       w8, #0x218f
+   IMM  00006258: movk      w8, #0x4b43, lsl #16
+   IMM  00006268: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" %@%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSURL URLWithString:]
+   CALL ->[_OBJC_CLASS_$_NSMutableURLRequest requestWithURL:]
+   CALL ->objc_msgSend$setTimeoutInterval:
+   STR  @" POST"
+   CALL ->objc_msgSend$setHTTPMethod:
+   STR  @" application/json"
+   STR  @" Content-Type"
+   CALL ->objc_msgSend$setValue:forHTTPHeaderField:
+   CALL ->objc_msgSend$setHTTPBody:
+   CALL ->objc_msgSend$dataTaskWithRequest:completionHandler:
+   CALL ->objc_msgSend$resume
+
+; ===== FUNCTION 0xa17c size=0x50 -[DDLicenseManager closeLicenseWindow] =====
+
+; ===== FUNCTION 0xa21c size=0x6c4 -[DDLicenseManager unbindLicense:] =====
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$generateDeviceId
+   CALL ->objc_msgSend$getBoundRiderId
+   IMM  0000a334: mov       w8, #0x218f
+   IMM  0000a338: movk      w8, #0x4b43, lsl #16
+   IMM  0000a348: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  0000a3e0: mov       w8, #0x218f
+   IMM  0000a3e4: movk      w8, #0x4b43, lsl #16
+   IMM  0000a3f4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->[_OBJC_CLASS_$_NSJSONSerialization dataWithJSONObject:options:error:]
+   IMM  0000a4c8: mov       w8, #0x218f
+   IMM  0000a4cc: movk      w8, #0x4b43, lsl #16
+   IMM  0000a4e0: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  0000a568: mov       w8, #0x218f
+   IMM  0000a56c: movk      w8, #0x4b43, lsl #16
+   IMM  0000a57c: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" %@%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSURL URLWithString:]
+   CALL ->[_OBJC_CLASS_$_NSMutableURLRequest requestWithURL:]
+   CALL ->objc_msgSend$setTimeoutInterval:
+   STR  @" POST"
+   CALL ->objc_msgSend$setHTTPMethod:
+   STR  @" application/json"
+   STR  @" Content-Type"
+   CALL ->objc_msgSend$setValue:forHTTPHeaderField:
+   CALL ->objc_msgSend$setHTTPBody:
+   CALL ->objc_msgSend$dataTaskWithRequest:completionHandler:
+   CALL ->objc_msgSend$resume
+
+; ===== FUNCTION 0xc9bc size=0x1c8 -[DDLicenseManager showLicenseWindowWithRiderId:] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$hasRiderInfo
+   CALL ->objc_msgSend$getRiderId
+
+; ===== FUNCTION 0xda64 size=0x39c -[DDLicenseManager activateButtonTapped:] =====
+   IMM  0000dad4: mov       w2, #0x3e9
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$text
+   STR  @" -"
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   STR  @"  "
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$setEnabled:
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$activateLicense:riderId:selectedMode:completion:
+   STR  @" L' "
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemRedColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemOrangeColor]
+   CALL ->objc_msgSend$setTextColor:
+
+; ===== FUNCTION 0xe24c size=0x14 -[DDLicenseManager hideLicenseWindow] =====
+
+; ===== FUNCTION 0xe290 size=0x2e0 -[DDLicenseManager unbindButtonTapped:] =====
+   IMM  0000e2c4: mov       w2, #0x3e9
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$text
+   STR  @" -"
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   STR  @"  "
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$saveToCache:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$setEnabled:
+   STR  @" Unbinding..."
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$unbindLicense:
+   STR  @" No saved license to unbind"
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemRedColor]
+   CALL ->objc_msgSend$setTextColor:
+
+; ===== FUNCTION 0xe7f4 size=0x114 -[DDLicenseManager checkSavedLicense] =====
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$showLicenseWindowWithRiderId:
+   CALL ->objc_msgSend$autoActivateFromKeychain
+
+; ===== FUNCTION 0xe908 size=0x1bc -[DDLicenseManager autoActivateFromKeychain] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getBoundRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$activateLicense:riderId:selectedMode:completion:
+
+; ===== FUNCTION 0xf94c size=0x1bc -[DDLicenseManager clearLicenseStateForReactivation] =====
+   CALL ->objc_msgSend$lock
+   CALL ->objc_msgSend$unlock
+   CALL ->objc_msgSend$deleteLicenseKeyFromKeychain
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->[_OBJC_CLASS_$_NSFileManager defaultManager]
+   CALL ->objc_msgSend$removeItemAtPath:error:
+
+; ===== FUNCTION 0xfb08 size=0x90 +[DDLicenseManager unbindFromConfig] =====
+   CALL ->objc_msgSend$unbindLicense:
+
+; ===== FUNCTION 0xfe08 size=0x60 -[DDLicenseManager .cxx_destruct] =====
+
+######## FloatWindowHelper.s ########
+
+; ===== FUNCTION 0x133c4 size=0x1c8 +[FloatWindowHelper onRefreshButton:] =====
+   CALL ->objc_msgSend$setSelected:
+   CALL ->[_OBJC_CLASS_$_UIColor systemGreenColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   STR  @" fast"
+   CALL ->objc_msgSend$isEqualToString:
+   IMM  00013464: mov       w8, #0x3e9
+   IMM  00013468: mov       w9, #0x259
+   IMM  00013488: mov       x8, #0x400000000000
+   IMM  000134b4: mov       x8, #0xcd6500000000
+   CALL ->objc_msgSend$setSelected:
+   CALL ->[_OBJC_CLASS_$_UIColor systemOrangeColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+
+; ===== FUNCTION 0x1370c size=0x4b8 +[FloatWindowHelper onMasterButton:] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$setSelected:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->objc_msgSend$setSelected:
+   CALL ->[_OBJC_CLASS_$_UIColor systemGreenColor]
+   CALL ->objc_msgSend$setBackgroundColor:
+   CALL ->objc_msgSend$setSelected:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$showLicenseWindowWithRiderId:
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->objc_msgSend$respondsToSelector:
+   CALL ->objc_msgSend$floatValue
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->objc_msgSend$respondsToSelector:
+   CALL ->objc_msgSend$integerValue
+   CALL ->objc_msgSend$setSelected:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+   CALL ->objc_msgSend$removeAllObjects
+
+; ===== FUNCTION 0x14350 size=0x24 +[FloatWindowHelper openConfig] =====
+   CALL ->objc_msgSend$setHidden:
+
+; ===== FUNCTION 0x14374 size=0x1c0 +[FloatWindowHelper handlePan:] =====
+   CALL ->objc_msgSend$state
+   CALL ->objc_msgSend$center
+   CALL ->objc_msgSend$superview
+   CALL ->objc_msgSend$translationInView:
+   CALL ->objc_msgSend$setCenter:
+   CALL ->objc_msgSend$state
+   CALL ->objc_msgSend$frame
+   CALL ->[_OBJC_CLASS_$_UIScreen mainScreen]
+   CALL ->objc_msgSend$bounds
+   CALL ->[_OBJC_CLASS_$_UIView animateWithDuration:animations:]
+
+######## HDDylibLoader.s ########
+
+; ===== FUNCTION 0x2b1b8 size=0x34 +[HDDylibLoader load] =====
+   IMM  0002b1c8: mov       w1, #0xca00
+   IMM  0002b1cc: movk      w1, #0x3b9a, lsl #16
+
+######## RiderIdDetector.s ########
+
+; ===== FUNCTION 0x12f8c size=0x6c +[RiderIdDetector sharedDetector] =====
+
+; ===== FUNCTION 0x12ff8 size=0x78 -[RiderIdDetector getCurrentRiderId] =====
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+
+; ===== FUNCTION 0x13070 size=0x148 -[RiderIdDetector startMonitoring] =====
+   CALL ->objc_msgSend$getCurrentRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$onRiderIdDetected
+   CALL ->objc_msgSend$onRiderIdDetected
+   CALL ->[_OBJC_CLASS_$_NSTimer scheduledTimerWithTimeInterval:repeats:block:]
+   CALL ->[_OBJC_CLASS_$_NSRunLoop mainRunLoop]
+   CALL ->objc_msgSend$addTimer:forMode:
+   CALL ->objc_msgSend$scanForRiderId
+
+; ===== FUNCTION 0x13214 size=0x50 -[RiderIdDetector scanForRiderId] =====
+
+; ===== FUNCTION 0x13378 size=0x10 -[RiderIdDetector onRiderIdDetected] =====
+   IMM  00013380: mov       w3, #0x18
+
+; ===== FUNCTION 0x13388 size=0x3c -[RiderIdDetector .cxx_destruct] =====
+
+######## SecurityGuard.s ########
+
+; ===== FUNCTION 0xfe68 size=0x40 +[SecurityGuard sharedGuard] =====
+
+; ===== FUNCTION 0xfee8 size=0x4 -[SecurityGuard startMonitoring] =====
+
+; ===== FUNCTION 0xfeec size=0x3b8 -[SecurityGuard isFridaDetected] =====
+   STR  @" frida"
+   STR  @" gumjs"
+   STR  @" frida-gadget"
+   STR  @" libfrida"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$lowercaseString
+   CALL ->objc_msgSend$containsString:
+   CALL ->objc_msgSend$containsString:
+   CALL ->objc_msgSend$containsString:
+   CALL ->objc_msgSend$containsString:
+   IMM  0001000c: mov       w25, #0xc350
+   IMM  00010070: mov       w1, #0xffff
+   IMM  00010074: mov       w2, #0x1006
+   IMM  00010078: mov       w4, #0x10
+   IMM  00010088: mov       w1, #0xffff
+   IMM  0001008c: mov       w2, #0x1005
+   IMM  00010090: mov       w4, #0x10
+   IMM  000100a0: mov       w2, #0x10
+   IMM  00010134: mov       x9, #0xc0cb
+   STR  @" frida"
+   STR  @" frida-server"
+   STR  @" frida-helper"
+   STR  @" frida-agent"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$lowercaseString
+   CALL ->objc_msgSend$containsString:
+   CALL ->objc_msgSend$containsString:
+   CALL ->objc_msgSend$containsString:
+   CALL ->objc_msgSend$containsString:
+
+; ===== FUNCTION 0x102a4 size=0xa0 -[SecurityGuard isDebugged] =====
+   IMM  000102c4: mov       w8, #0x288
+
+; ===== FUNCTION 0x10344 size=0xa8 -[SecurityGuard hasFridaEnvironment] =====
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$lowercaseString
+   STR  @" frida"
+   CALL ->objc_msgSend$containsString:
+
+; ===== FUNCTION 0x103ec size=0xe4 -[SecurityGuard performSecurityCheck] =====
+   CALL ->objc_msgSend$isFridaDetected
+   CALL ->objc_msgSend$hasFridaEnvironment
+   CALL ->objc_msgSend$isDebugged
+   CALL ->objc_msgSend$startPeriodicCheck
+
+; ===== FUNCTION 0x104e0 size=0xa4 -[SecurityGuard startPeriodicCheck] =====
+   CALL ->objc_msgSend$invalidate
+   CALL ->[_OBJC_CLASS_$_NSTimer scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:]
+   CALL ->[_OBJC_CLASS_$_NSRunLoop mainRunLoop]
+   CALL ->objc_msgSend$addTimer:forMode:
+
+; ===== FUNCTION 0x10584 size=0x90 -[SecurityGuard periodicCheck] =====
+   CALL ->objc_msgSend$invalidate
+   CALL ->objc_msgSend$isFridaDetected
+   CALL ->objc_msgSend$hasFridaEnvironment
+   CALL ->objc_msgSend$isDebugged
+   CALL ->objc_msgSend$disableAndCrash
+
+; ===== FUNCTION 0x10614 size=0x260 -[SecurityGuard getInjectedLibraries] =====
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSBundle mainBundle]
+   CALL ->objc_msgSend$executablePath
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$lastPathComponent
+   IMM  00010700: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$hasPrefix:
+   IMM  00010760: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$isEqualToString:
+   CALL ->objc_msgSend$containsObject:
+   CALL ->objc_msgSend$addObject:
+
+; ===== FUNCTION 0x10874 size=0x25c -[SecurityGuard isSuspiciousLibrary:] =====
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$lowercaseString
+   IMM  000108ec: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$lowercaseString
+   CALL ->objc_msgSend$containsString:
+   IMM  00010974: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   IMM  000109a0: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$containsString:
+   IMM  00010a08: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+
+; ===== FUNCTION 0x10ad0 size=0x224 -[SecurityGuard performOneTimeSecurityCheck] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$isFridaDetected
+   CALL ->objc_msgSend$hasFridaEnvironment
+   STR  @" frida"
+   CALL ->objc_msgSend$reportSecurityEventOnce:libraryName:
+   CALL ->objc_msgSend$disableAndCrash
+   CALL ->objc_msgSend$isDebugged
+   STR  @" debugger"
+   CALL ->objc_msgSend$getInjectedLibraries
+   IMM  00010be4: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   STR  @" suspicious_library"
+   CALL ->objc_msgSend$isSuspiciousLibrary:
+   CALL ->objc_msgSend$reportSecurityEventOnce:libraryName:
+   IMM  00010c70: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+
+; ===== FUNCTION 0x10cf4 size=0x7c8 -[SecurityGuard reportSecurityEventOnce:libraryName:] =====
+   STR  @" %@_%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->objc_msgSend$containsObject:
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$getRiderInfo
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   STR  @" eventType"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" libraryName"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" riderId"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" riderId"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" riderName"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" riderName"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" phone"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" phone"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" city"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" city"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" workBenchName"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   STR  @" workBenchName"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" licenseKey"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_UIDevice currentDevice]
+   CALL ->objc_msgSend$deviceModel
+   STR  @" deviceModel"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$systemName
+   CALL ->objc_msgSend$systemVersion
+   STR  @" %@ %@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   STR  @" systemVersion"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   IMM  00011094: mov       w8, #0x218f
+   IMM  00011098: movk      w8, #0x4b43, lsl #16
+   IMM  000110a8: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00011134: mov       w8, #0x218f
+   IMM  00011138: movk      w8, #0x4b43, lsl #16
+   IMM  00011148: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" %@%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSURL URLWithString:]
+   CALL ->[_OBJC_CLASS_$_NSMutableURLRequest requestWithURL:]
+   STR  @" POST"
+   CALL ->objc_msgSend$setHTTPMethod:
+   STR  @" application/json"
+   STR  @" Content-Type"
+   CALL ->objc_msgSend$setValue:forHTTPHeaderField:
+   CALL ->[_OBJC_CLASS_$_NSJSONSerialization dataWithJSONObject:options:error:]
+   CALL ->objc_msgSend$setHTTPBody:
+   CALL ->[_OBJC_CLASS_$_NSURLSession sharedSession]
+   CALL ->objc_msgSend$dataTaskWithRequest:completionHandler:
+   CALL ->objc_msgSend$resume
+
+; ===== FUNCTION 0x114ec size=0xe4 -[SecurityGuard disableAndCrash] =====
+   CALL ->objc_msgSend$invalidate
+   CALL ->objc_msgSend$setSelected:
+   CALL ->objc_msgSend$setTitle:forState:
+   CALL ->objc_msgSend$setHidden:
+   IMM  0001157c: mov       w1, #0x6500
+   IMM  00011580: movk      w1, #0x1dcd, lsl #16
+
+; ===== FUNCTION 0x115d8 size=0x30 -[SecurityGuard forceCrash] =====
+   STR  @" ForceCrashException"
+   STR  @" License disabled"
+   CALL ->[_OBJC_CLASS_$_NSException exceptionWithName:reason:userInfo:]
+
+; ===== FUNCTION 0x11608 size=0x84 -[SecurityGuard deviceModel] =====
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+
+; ===== FUNCTION 0x1168c size=0xc -[SecurityGuard .cxx_destruct] =====
+
+######## SilentVerifier.s ########
+
+; ===== FUNCTION 0x11698 size=0xe8 +[SilentVerifier start] =====
+   IMM  000116ac: mov       x1, #0xf200
+   CALL ->objc_msgSend$performSilentVerify
+   IMM  00011750: mov       x8, #0x800000000000
+   CALL ->[_OBJC_CLASS_$_NSTimer scheduledTimerWithTimeInterval:repeats:block:]
+
+; ===== FUNCTION 0x11788 size=0xc78 +[SilentVerifier performSilentVerify] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->[_OBJC_CLASS_$_NSString stringWithContentsOfFile:encoding:error:]
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderInfo
+   IMM  00011894: mov       w8, #0x218f
+   IMM  00011898: movk      w8, #0x4b43, lsl #16
+   IMM  000118b8: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00011958: mov       w8, #0x218f
+   IMM  0001195c: movk      w8, #0x4b43, lsl #16
+   IMM  00011970: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$deviceId
+   IMM  00011a30: mov       w8, #0x218f
+   IMM  00011a34: movk      w8, #0x4b43, lsl #16
+   IMM  00011a48: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00011adc: mov       w8, #0x218f
+   IMM  00011ae0: movk      w8, #0x4b43, lsl #16
+   IMM  00011af4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" riderName"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   IMM  00011bbc: mov       w8, #0x218f
+   IMM  00011bc0: movk      w8, #0x4b43, lsl #16
+   IMM  00011bd4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00011c6c: mov       w8, #0x218f
+   IMM  00011c70: movk      w8, #0x4b43, lsl #16
+   IMM  00011c84: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   IMM  00011d30: mov       w8, #0x218f
+   IMM  00011d34: movk      w8, #0x4b43, lsl #16
+   IMM  00011d48: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00011ddc: mov       w8, #0x218f
+   IMM  00011de0: movk      w8, #0x4b43, lsl #16
+   IMM  00011df4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   IMM  00011f1c: mov       w8, #0x218f
+   IMM  00011f20: movk      w8, #0x4b43, lsl #16
+   IMM  00011f34: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00011fc4: mov       w8, #0x218f
+   IMM  00011fc8: movk      w8, #0x4b43, lsl #16
+   IMM  00011fdc: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" %@%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSURL URLWithString:]
+   CALL ->[_OBJC_CLASS_$_NSMutableURLRequest requestWithURL:]
+   CALL ->objc_msgSend$setTimeoutInterval:
+   STR  @" POST"
+   CALL ->objc_msgSend$setHTTPMethod:
+   STR  @" application/json"
+   STR  @" Content-Type"
+   CALL ->objc_msgSend$setValue:forHTTPHeaderField:
+   CALL ->[_OBJC_CLASS_$_NSJSONSerialization dataWithJSONObject:options:error:]
+   CALL ->objc_msgSend$setHTTPBody:
+   CALL ->[_OBJC_CLASS_$_NSURLSession sharedSession]
+   CALL ->objc_msgSend$dataTaskWithRequest:completionHandler:
+   CALL ->objc_msgSend$resume
+
+######## SimpleRiderManager.s ########
+
+; ===== FUNCTION 0x4000 size=0x6c +[SimpleRiderManager sharedManager] =====
+
+; ===== FUNCTION 0x406c size=0x84 -[SimpleRiderManager init] =====
+   CALL ->_objc_msgSendSuper2
+   CALL ->objc_msgSend$refreshRiderInfo
+
+; ===== FUNCTION 0x40f0 size=0x150 -[SimpleRiderManager refreshRiderInfo] =====
+   CALL ->[_OBJC_CLASS_$_NSMutableDictionary dictionary]
+   CALL ->objc_msgSend$length
+   STR  @" riderId"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" city"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" riderName"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" phone"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" mobile"
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$copy
+
+; ===== FUNCTION 0x4240 size=0x30 -[SimpleRiderManager getRiderInfo] =====
+   CALL ->objc_msgSend$refreshRiderInfo
+
+; ===== FUNCTION 0x4270 size=0xc8 -[SimpleRiderManager getRiderId] =====
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderInfo
+   STR  @" riderId"
+   CALL ->objc_msgSend$objectForKeyedSubscript:
+
+; ===== FUNCTION 0x4338 size=0x3c -[SimpleRiderManager hasRiderInfo] =====
+   CALL ->objc_msgSend$length
+
+; ===== FUNCTION 0x4374 size=0xc4 -[SimpleRiderManager safeString:] =====
+   CALL ->[_OBJC_CLASS_$_NSNull null]
+   CALL ->[_OBJC_CLASS_$_NSString class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$length
+   CALL ->[_OBJC_CLASS_$_NSNumber class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$stringValue
+
+; ===== FUNCTION 0x4438 size=0x2c -[SimpleRiderManager .cxx_destruct] =====
+
+######## TapHandler.s ########
+
+; ===== FUNCTION 0x26af0 size=0x140 +[TapHandler showFloatWindow] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$setHidden:
+   CALL ->objc_msgSend$superview
+   CALL ->objc_msgSend$bringSubviewToFront:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$showLicenseWindowWithRiderId:
+
+; ===== FUNCTION 0x26c30 size=0x58 +[TapHandler handleThreeFingerLongPress:] =====
+   CALL ->objc_msgSend$state
+   CALL ->objc_msgSend$showFloatWindow
+
+; ===== FUNCTION 0x26c88 size=0x30 +[TapHandler handleAcceptToolLabelTap] =====
+   CALL ->objc_msgSend$showFloatWindow
+   CALL ->objc_msgSend$showFloatWindow
