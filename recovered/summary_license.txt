@@ -1,0 +1,326 @@
+######## DDLicenseManager.s ########
+
+; ===== FUNCTION 0x4a0c size=0x94 +[DDLicenseManager sharedManager] =====
+
+; ===== FUNCTION 0x4aa0 size=0x110 -[DDLicenseManager init] =====
+   CALL ->_objc_msgSendSuper2
+   CALL ->[_OBJC_CLASS_$_NSLock new]
+   CALL ->[_OBJC_CLASS_$_NSURLSessionConfiguration defaultSessionConfiguration]
+   CALL ->objc_msgSend$setTimeoutIntervalForRequest:
+   CALL ->objc_msgSend$setTimeoutIntervalForResource:
+   CALL ->[_OBJC_CLASS_$_NSURLSession sessionWithConfiguration:delegate:delegateQueue:]
+   CALL ->objc_msgSend$generateDeviceId
+
+; ===== FUNCTION 0x4bb0 size=0x14 -[DDLicenseManager URLSession:didReceiveChallenge:completionHandler:] =====
+
+; ===== FUNCTION 0x4bc4 size=0x1c0 -[DDLicenseManager generateDeviceId] =====
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" ELEGrabDeviceId"
+   CALL ->objc_msgSend$objectForKey:
+   CALL ->[_OBJC_CLASS_$_UIDevice currentDevice]
+   CALL ->objc_msgSend$name
+   CALL ->[_OBJC_CLASS_$_NSUUID UUID]
+   CALL ->objc_msgSend$UUIDString
+   CALL ->objc_msgSend$substringToIndex:
+   STR  @" iOS-%@-%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" ELEGrabDeviceId"
+   CALL ->objc_msgSend$setObject:forKey:
+
+; ===== FUNCTION 0x4d84 size=0x60 -[DDLicenseManager getBoundRiderId] =====
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" kBoundRiderId"
+   CALL ->objc_msgSend$objectForKey:
+
+; ===== FUNCTION 0x4de4 size=0x6c -[DDLicenseManager clearBoundRiderId] =====
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" kBoundRiderId"
+   CALL ->objc_msgSend$removeObjectForKey:
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   CALL ->objc_msgSend$synchronize
+
+; ===== FUNCTION 0x4e50 size=0x84 -[DDLicenseManager deviceModel] =====
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+
+; ===== FUNCTION 0x4ed4 size=0x2c8 -[DDLicenseManager saveCrashLog:message:] =====
+   STR  @" timestamp"
+   CALL ->[_OBJC_CLASS_$_NSDate date]
+   STR  @" reason"
+   STR  @" message"
+   STR  @" licenseKey"
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" CrashLogs"
+   CALL ->objc_msgSend$arrayForKey:
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->objc_msgSend$addObject:
+   CALL ->objc_msgSend$count
+   CALL ->objc_msgSend$count
+   IMM  00005044: mov       x8, #0xcdd5
+   CALL ->objc_msgSend$removeObjectsInRange:
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   STR  @" CrashLogs"
+   CALL ->objc_msgSend$setObject:forKey:
+   CALL ->[_OBJC_CLASS_$_NSUserDefaults standardUserDefaults]
+   CALL ->objc_msgSend$synchronize
+
+; ===== FUNCTION 0x519c size=0x68 -[DDLicenseManager forceCrash] =====
+   STR  @" ForceCrashException"
+   STR  @" License disabled"
+   CALL ->[_OBJC_CLASS_$_NSException exceptionWithName:reason:userInfo:]
+   CALL ->objc_msgSend$generateDeviceId
+
+; ===== FUNCTION 0x5204 size=0xac -[DDLicenseManager isLicenseValid] =====
+   CALL ->objc_msgSend$lock
+   CALL ->[_OBJC_CLASS_$_NSDate class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->[_OBJC_CLASS_$_NSDate date]
+   CALL ->objc_msgSend$compare:
+   CALL ->objc_msgSend$unlock
+
+; ===== FUNCTION 0x52b0 size=0x10 -[DDLicenseManager isShowingWindow] =====
+
+; ===== FUNCTION 0x52c0 size=0x50 -[DDLicenseManager licenseExpireDate] =====
+   CALL ->objc_msgSend$lock
+   CALL ->objc_msgSend$unlock
+
+; ===== FUNCTION 0x5310 size=0x114 -[DDLicenseManager loadFromCache] =====
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->[_OBJC_CLASS_$_NSString stringWithContentsOfFile:encoding:error:]
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$loadLicenseKeyFromKeychain
+
+; ===== FUNCTION 0x5424 size=0x100 -[DDLicenseManager saveToCache:] =====
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->objc_msgSend$writeToFile:atomically:encoding:error:
+   CALL ->objc_msgSend$saveLicenseKeyToKeychain:
+
+; ===== FUNCTION 0x5524 size=0x2a0 -[DDLicenseManager saveLicenseKeyToKeychain:] =====
+   CALL ->[_OBJC_CLASS_$_NSString class]
+   CALL ->objc_msgSend$isKindOfClass:
+   CALL ->objc_msgSend$length
+   STR  @" com.xg.ntm.license"
+   IMM  000055c8: mov       w8, #0x218f
+   IMM  000055cc: movk      w8, #0x4b43, lsl #16
+   IMM  000055dc: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$mutableCopy
+   CALL ->objc_msgSend$dataUsingEncoding:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   CALL ->objc_msgSend$setObject:forKeyedSubscript:
+   STR  @" [NTM] keychain save failed: %d"
+
+; ===== FUNCTION 0x58f0 size=0x224 -[DDLicenseManager loadLicenseKeyFromKeychain] =====
+   STR  @" com.xg.ntm.license"
+   IMM  00005968: mov       w8, #0x218f
+   IMM  0000596c: movk      w8, #0x4b43, lsl #16
+   IMM  0000597c: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->objc_msgSend$initWithData:encoding:
+
+; ===== FUNCTION 0x5b14 size=0x19c -[DDLicenseManager deleteLicenseKeyFromKeychain] =====
+   STR  @" com.xg.ntm.license"
+   IMM  00005b8c: mov       w8, #0x218f
+   IMM  00005b90: movk      w8, #0x4b43, lsl #16
+   IMM  00005ba0: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+
+; ===== FUNCTION 0x5cb0 size=0x24c -[DDLicenseManager getCurrentInjectedLibraries] =====
+   CALL ->[_OBJC_CLASS_$_NSMutableArray array]
+   CALL ->[_OBJC_CLASS_$_NSBundle mainBundle]
+   CALL ->objc_msgSend$executablePath
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->objc_msgSend$lastPathComponent
+   IMM  00005d9c: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$hasPrefix:
+   IMM  00005dfc: mov       w4, #0x10
+   CALL ->objc_msgSend$countByEnumeratingWithState:objects:count:
+   CALL ->objc_msgSend$isEqualToString:
+   CALL ->objc_msgSend$containsObject:
+   CALL ->objc_msgSend$addObject:
+
+; ===== FUNCTION 0x5efc size=0x74c -[DDLicenseManager activateLicense:riderId:selectedMode:completion:] =====
+   CALL ->objc_msgSend$generateDeviceId
+   CALL ->objc_msgSend$deviceModel
+   CALL ->objc_msgSend$getRiderInfo
+   IMM  00006028: mov       w8, #0x218f
+   IMM  0000602c: movk      w8, #0x4b43, lsl #16
+   IMM  0000603c: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  000060d0: mov       w8, #0x218f
+   IMM  000060d4: movk      w8, #0x4b43, lsl #16
+   IMM  000060e4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->[_OBJC_CLASS_$_NSJSONSerialization dataWithJSONObject:options:error:]
+   IMM  000061b8: mov       w8, #0x218f
+   IMM  000061bc: movk      w8, #0x4b43, lsl #16
+   IMM  000061d0: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  00006254: mov       w8, #0x218f
+   IMM  00006258: movk      w8, #0x4b43, lsl #16
+   IMM  00006268: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" %@%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSURL URLWithString:]
+   CALL ->[_OBJC_CLASS_$_NSMutableURLRequest requestWithURL:]
+   CALL ->objc_msgSend$setTimeoutInterval:
+   STR  @" POST"
+   CALL ->objc_msgSend$setHTTPMethod:
+   STR  @" application/json"
+   STR  @" Content-Type"
+   CALL ->objc_msgSend$setValue:forHTTPHeaderField:
+   CALL ->objc_msgSend$setHTTPBody:
+   CALL ->objc_msgSend$dataTaskWithRequest:completionHandler:
+   CALL ->objc_msgSend$resume
+
+; ===== FUNCTION 0xa17c size=0x50 -[DDLicenseManager closeLicenseWindow] =====
+
+; ===== FUNCTION 0xa21c size=0x6c4 -[DDLicenseManager unbindLicense:] =====
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$generateDeviceId
+   CALL ->objc_msgSend$getBoundRiderId
+   IMM  0000a334: mov       w8, #0x218f
+   IMM  0000a338: movk      w8, #0x4b43, lsl #16
+   IMM  0000a348: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  0000a3e0: mov       w8, #0x218f
+   IMM  0000a3e4: movk      w8, #0x4b43, lsl #16
+   IMM  0000a3f4: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   CALL ->[_OBJC_CLASS_$_NSDictionary dictionaryWithObjects:forKeys:count:]
+   CALL ->[_OBJC_CLASS_$_NSJSONSerialization dataWithJSONObject:options:error:]
+   IMM  0000a4c8: mov       w8, #0x218f
+   IMM  0000a4cc: movk      w8, #0x4b43, lsl #16
+   IMM  0000a4e0: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   IMM  0000a568: mov       w8, #0x218f
+   IMM  0000a56c: movk      w8, #0x4b43, lsl #16
+   IMM  0000a57c: mov       w2, #0x67ba
+   CALL ->[_OBJC_CLASS_$_NSString stringWithUTF8String:]
+   STR  @" %@%@"
+   CALL ->[_OBJC_CLASS_$_NSString stringWithFormat:]
+   CALL ->[_OBJC_CLASS_$_NSURL URLWithString:]
+   CALL ->[_OBJC_CLASS_$_NSMutableURLRequest requestWithURL:]
+   CALL ->objc_msgSend$setTimeoutInterval:
+   STR  @" POST"
+   CALL ->objc_msgSend$setHTTPMethod:
+   STR  @" application/json"
+   STR  @" Content-Type"
+   CALL ->objc_msgSend$setValue:forHTTPHeaderField:
+   CALL ->objc_msgSend$setHTTPBody:
+   CALL ->objc_msgSend$dataTaskWithRequest:completionHandler:
+   CALL ->objc_msgSend$resume
+
+; ===== FUNCTION 0xc9bc size=0x1c8 -[DDLicenseManager showLicenseWindowWithRiderId:] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$hasRiderInfo
+   CALL ->objc_msgSend$getRiderId
+
+; ===== FUNCTION 0xda64 size=0x39c -[DDLicenseManager activateButtonTapped:] =====
+   IMM  0000dad4: mov       w2, #0x3e9
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$text
+   STR  @" -"
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   STR  @"  "
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$setEnabled:
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$activateLicense:riderId:selectedMode:completion:
+   STR  @" L' "
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemRedColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemOrangeColor]
+   CALL ->objc_msgSend$setTextColor:
+
+; ===== FUNCTION 0xe24c size=0x14 -[DDLicenseManager hideLicenseWindow] =====
+
+; ===== FUNCTION 0xe290 size=0x2e0 -[DDLicenseManager unbindButtonTapped:] =====
+   IMM  0000e2c4: mov       w2, #0x3e9
+   CALL ->objc_msgSend$viewWithTag:
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$text
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$text
+   STR  @" -"
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   STR  @"  "
+   CALL ->objc_msgSend$stringByReplacingOccurrencesOfString:withString:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$saveToCache:
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$setEnabled:
+   STR  @" Unbinding..."
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemBlueColor]
+   CALL ->objc_msgSend$setTextColor:
+   CALL ->objc_msgSend$unbindLicense:
+   STR  @" No saved license to unbind"
+   CALL ->objc_msgSend$setText:
+   CALL ->[_OBJC_CLASS_$_UIColor systemRedColor]
+   CALL ->objc_msgSend$setTextColor:
+
+; ===== FUNCTION 0xe7f4 size=0x114 -[DDLicenseManager checkSavedLicense] =====
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$showLicenseWindowWithRiderId:
+   CALL ->objc_msgSend$autoActivateFromKeychain
+
+; ===== FUNCTION 0xe908 size=0x1bc -[DDLicenseManager autoActivateFromKeychain] =====
+   CALL ->objc_msgSend$isLicenseValid
+   CALL ->objc_msgSend$loadFromCache
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getBoundRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$getRiderId
+   CALL ->objc_msgSend$length
+   CALL ->objc_msgSend$activateLicense:riderId:selectedMode:completion:
+
+; ===== FUNCTION 0xf94c size=0x1bc -[DDLicenseManager clearLicenseStateForReactivation] =====
+   CALL ->objc_msgSend$lock
+   CALL ->objc_msgSend$unlock
+   CALL ->objc_msgSend$deleteLicenseKeyFromKeychain
+   CALL ->objc_msgSend$firstObject
+   STR  @" dd_sevier_chach.dat"
+   CALL ->objc_msgSend$stringByAppendingPathComponent:
+   CALL ->[_OBJC_CLASS_$_NSFileManager defaultManager]
+   CALL ->objc_msgSend$removeItemAtPath:error:
+
+; ===== FUNCTION 0xfb08 size=0x90 +[DDLicenseManager unbindFromConfig] =====
+   CALL ->objc_msgSend$unbindLicense:
+
+; ===== FUNCTION 0xfe08 size=0x60 -[DDLicenseManager .cxx_destruct] =====
+
+
